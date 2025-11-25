@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plátanos: Información Completa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fff9c4;
+            color: #5d4037;
+            line-height: 1.6;
+            cursor: pointer;
+        }
+        
+        header {
+            background: linear-gradient(to right, #ffeb3b, #fbc02d);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #5d4037;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #795548;
+        }
+        
+        nav {
+            background-color: #f57c00;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav li {
+            margin: 0 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: #e65100;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #f57c00;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px dashed #ffeb3b;
+        }
+        
+        h3 {
+            color: #f57c00;
+            margin: 1.5rem 0 1rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .benefits-grid, .recipes-grid, .consequences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .benefit-card, .recipe-card, .consequence-card {
+            background-color: #fffde7;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #ffeb3b;
+            transition: transform 0.3s;
+        }
+        
+        .recipe-card:hover, .consequence-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .consequence-card.warning {
+            border-left: 4px solid #ff6b6b;
+            background-color: #ffebee;
+        }
+        
+        .consequence-card.recommendation {
+            border-left: 4px solid #4caf50;
+            background-color: #e8f5e8;
+        }
+        
+        .nutrition-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        .nutrition-table th, .nutrition-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #ffe082;
+        }
+        
+        .nutrition-table th {
+            background-color: #fff9c4;
+            color: #5d4037;
+        }
+        
+        footer {
+            background-color: #5d4037;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        /* Estilos para las imágenes de pies */
+        .foot-image {
+            position: fixed;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+            transform-origin: center;
+            animation: footAppear 0.6s ease-out forwards;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.4));
+            width: 120px;
+            height: auto;
+        }
+        
+        .foot-image.small {
+            width: 80px;
+        }
+        
+        .foot-image.medium {
+            width: 120px;
+        }
+        
+        .foot-image.large {
+            width: 160px;
+        }
+        
+        @keyframes footAppear {
+            0% {
+                transform: scale(0) rotate(-20deg);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.1) rotate(10deg);
+                opacity: 0.9;
+            }
+            80% {
+                transform: scale(0.95) rotate(-5deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes footDisappear {
+            0% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0) rotate(15deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Estilos para recetas */
+        .ingredients-list {
+            background: #fff9c4;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+        }
+        
+        .ingredients-list h4 {
+            color: #f57c00;
+            margin-bottom: 0.5rem;
+        }
+        
+        .ingredients-list ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .ingredients-list li {
+            padding: 0.3rem 0;
+            border-bottom: 1px dashed #ffe082;
+        }
+        
+        .ingredients-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .recipe-time {
+            background: #f57c00;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .recipe-difficulty {
+            background: #5d4037;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-left: 0.5rem;
+        }
+
+        /* Estilos para la sección médica */
+        .medical-warning {
+            background: linear-gradient(135deg, #ffeb3b, #ffccbc);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 6px solid #f57c00;
+        }
+        
+        .recommendation-box {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 6px solid #4caf50;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .foot-image.medium {
+                width: 100px;
+            }
+            
+            .foot-image.small {
+                width: 70px;
+            }
+            
+            .foot-image.large {
+                width: 130px;
+            }
+            
+            .recipes-grid, .consequences-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🍌 El Mundo del Plátano 🍌</h1>
+        <p class="subtitle">Descubre todo sobre esta fruta maravillosa</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#informacion">Información</a></li>
+            <li><a href="#beneficios">Beneficios</a></li>
+            <li><a href="#consecuencias">Consecuencias Médicas</a></li>
+            <li><a href="#recetas">Recetas</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <section id="inicio">
+            <h2>Bienvenido a la página del plátano</h2>
+            <p>El plátano es una de las frutas más populares y consumidas en todo el mundo. No solo es delicioso, sino que también está repleto de nutrientes esenciales que ofrecen numerosos beneficios para la salud.</p>
+            <p>En esta página encontrarás información completa sobre los plátanos, sus propiedades nutricionales, beneficios para la salud, consecuencias médicas del consumo excesivo y deliciosas recetas para incorporarlos en tu dieta.</p>
+            <p><strong>¡Haz clic en cualquier parte de la página para ver PATAS!</strong></p>
+        </section>
+        
+        <section id="informacion">
+            <h2>Información sobre los plátanos</h2>
+            <p>El plátano es una fruta tropical procedente de la planta herbácea que recibe el mismo nombre o banano, perteneciente a la familia de las musáceas.</p>
+            
+            <h3>Origen e historia</h3>
+            <p>Se cree que los plátanos se originaron en el sudeste asiático, específicamente en la región que comprende Malasia, Indonesia y Filipinas. Desde allí, se extendieron por todo el mundo gracias a los viajeros y comerciantes.</p>
+            
+            <h3>Variedades de plátanos</h3>
+            <p>Existen numerosas variedades de plátanos, pero las más comunes son:</p>
+            <ul>
+                <li><strong>Plátano Cavendish:</strong> La variedad más comercializada a nivel mundial.</li>
+                <li><strong>Plátano macho o plátano para cocinar:</strong> Más grande y con mayor contenido de almidón.</li>
+                <li><strong>Plátano rojo:</strong> De piel rojiza y sabor más dulce.</li>
+                <li><strong>Plátano manzano:</strong> Pequeño y con sabor a manzana.</li>
+            </ul>
+            
+            <h3>Valor nutricional</h3>
+            <p>Un plátano mediano (aproximadamente 118g) contiene:</p>
+            <table class="nutrition-table">
+                <tr>
+                    <th>Nutriente</th>
+                    <th>Cantidad</th>
+                </tr>
+                <tr>
+                    <td>Calorías</td>
+                    <td>105 kcal</td>
+                </tr>
+                <tr>
+                    <td>Carbohidratos</td>
+                    <td>27 g</td>
+                </tr>
+                <tr>
+                    <td>Fibra</td>
+                    <td>3 g</td>
+                </tr>
+                <tr>
+                    <td>Azúcares</td>
+                    <td>14 g</td>
+                </tr>
+                <tr>
+                    <td>Proteínas</td>
+                    <td>1 g</td>
+                </tr>
+                <tr>
+                    <td>Grasas</td>
+                    <td>0.4 g</td>
+                </tr>
+                <tr>
+                    <td>Potasio</td>
+                    <td>422 mg</td>
+                </tr>
+                <tr>
+                    <td>Vitamina B6</td>
+                    <td>0.4 mg</td>
+                </tr>
+                <tr>
+                    <td>Vitamina C</td>
+                    <td>10.3 mg</td>
+                </tr>
+            </table>
+        </section>
+        
+        <section id="beneficios">
+            <h2>Beneficios para la salud</h2>
+            <p>Los plátanos ofrecen numerosos beneficios para la salud gracias a su rica composición nutricional:</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3>Salud cardiovascular</h3>
+                    <p>El alto contenido de potasio en los plátanos ayuda a regular la presión arterial y reduces el riesgo de enfermedades cardíacas.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3>Digestión saludable</h3>
+                    <p>La fibra dietética en los plátanos promueve la salud digestiva y puede ayudar a prevenir el estreñimiento.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3>Energía instantánea</h3>
+                    <p>Los carbohidratos naturales proporcionan energía rápida, ideal para antes o después del ejercicio.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3>Mejora del estado de ánimo</h3>
+                    <p>Contienen triptófano, un aminoácido que el cuerpo convierte en serotonina, conocida como la "hormona de la felicidad".</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3>Salud ósea</h3>
+                    <p>Los plátanos contienen fructooligosacáridos que ayudan a la absorción de calcio, beneficiando la salud ósea.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3>Antioxidantes</h3>
+                    <p>Ricos en antioxidantes como la dopamina y catequina, que ayudan a combatir el daño celular.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NUEVA SECCIÓN: CONSECUENCIAS MÉDICAS -->
+        <section id="consecuencias">
+            <h2>⚠️ Consecuencias Médicas del Consumo Excesivo</h2>
+            
+            <div class="medical-warning">
+                <h3>📋 Información Basada en Estudios Médicos</h3>
+                <p>Según la <strong>Asociación Americana de Cardiología</strong> y estudios publicados en el <strong>Journal of Clinical Endocrinology & Metabolism</strong>, el consumo excesivo de plátanos puede tener las siguientes consecuencias:</p>
+            </div>
+            
+            <div class="consequences-grid">
+                <div class="consequence-card warning">
+                    <h3>🚨 Hiperpotasemia</h3>
+                    <p><strong>Consecuencia:</strong> Niveles excesivos de potasio en sangre</p>
+                    <p><strong>Cantidad riesgosa:</strong> Más de 7-8 plátanos diarios</p>
+                    <p><strong>Síntomas:</strong> Arritmias cardíacas, debilidad muscular, parálisis temporal</p>
+                    <p><strong>Población en riesgo:</strong> Personas con enfermedad renal</p>
+                </div>
+                
+                <div class="consequence-card warning">
+                    <h3>🦷 Problemas Dentales</h3>
+                    <p><strong>Consecuencia:</strong> Erosión del esmalte dental</p>
+                    <p><strong>Causa:</strong> Alto contenido de azúcares naturales y acidez</p>
+                    <p><strong>Recomendación:</strong> Enjuagar la boca con agua después del consumo</p>
+                    <p><strong>Estudio:</strong> Journal of the American Dental Association</p>
+                </div>
+                
+                <div class="consequence-card warning">
+                    <h3>🍬 Desbalance Glucémico</h3>
+                    <p><strong>Consecuencia:</strong> Picos de azúcar en sangre</p>
+                    <p><strong>Cantidad riesgosa:</strong> Más de 3-4 plátanos maduros por comida</p>
+                    <p><strong>Población en riesgo:</strong> Diabéticos y prediabéticos</p>
+                    <p><strong>Alternativa:</strong> Combinar con proteínas y grasas saludables</p>
+                </div>
+                
+                <div class="consequence-card warning">
+                    <h3>🤢 Problemas Digestivos</h3>
+                    <p><strong>Consecuencia:</strong> Hinchazón abdominal y gases</p>
+                    <p><strong>Causa:</strong> Alto contenido de fibra y almidones resistentes</p>
+                    <p><strong>Síntomas:</strong> Distensión abdominal, flatulencia</p>
+                    <p><strong>Solución:</strong> Consumir plátanos más verdes y en menor cantidad</p>
+                </div>
+                
+                <div class="consequence-card warning">
+                    <h3>💊 Interacción Medicamentosa</h3>
+                    <p><strong>Consecuencia:</strong> Interferencia con betabloqueadores</p>
+                    <p><strong>Medicamentos afectados:</strong> Propranolol, atenolol</p>
+                    <p><strong>Mecanismo:</strong> Potasio + medicamento = riesgo cardíaco</p>
+                    <p><strong>Recomendación:</strong> Consultar con médico tratante</p>
+                </div>
+                
+                <div class="consequence-card warning">
+                    <h3>⚖️ Aumento de Peso</h3>
+                    <p><strong>Consecuencia:</strong> Ganancia de peso no deseada</p>
+                    <p><strong>Causa:</strong> Exceso de calorías por consumo elevado</p>
+                    <p><strong>Cálculo:</strong> 5 plátanos = ~525 calorías adicionales</p>
+                    <p><strong>Recomendación:</strong> Máximo 2 plátanos diarios en dietas de control de peso</p>
+                </div>
+            </div>
+            
+            <div class="recommendation-box">
+                <h3>🏥 Recomendaciones Médicas Oficiales</h3>
+                <div class="consequences-grid">
+                    <div class="consequence-card recommendation">
+                        <h3>👨‍⚕️ Cantidad Diaria Recomendada</h3>
+                        <p><strong>Adultos sanos:</strong> 1-2 plátanos medianos por día</p>
+                        <p><strong>Deportistas:</strong> 2-3 plátanos (días de entrenamiento intenso)</p>
+                        <p><strong>Personas mayores:</strong> 1 plátano pequeño diario</p>
+                        <p><strong>Niños:</strong> 1/2 a 1 plátano según edad</p>
+                    </div>
+                    
+                    <div class="consequence-card recommendation">
+                        <h3>🕒 Frecuencia de Consumo</h3>
+                        <p><strong>Consumo ideal:</strong> 4-5 veces por semana</p>
+                        <p><strong>Variedad recomendada:</strong> Alternar con otras frutas</p>
+                        <p><strong>Mejor momento:</strong> Desayuno o pre-entrenamiento</p>
+                        <p><strong>Peor momento:</strong> Cena (por contenido calórico)</p>
+                    </div>
+                    
+                    <div class="consequence-card recommendation">
+                        <h3>🩺 Precauciones Especiales</h3>
+                        <p><strong>Enfermedad renal:</strong> Máximo 1/2 plátano cada 2 días</p>
+                        <p><strong>Diabetes:</strong> 1 plátano pequeño con proteína</p>
+                        <p><strong>Medicación cardíaca:</strong> Consultar cantidad con médico</p>
+                        <p><strong>Embarazo:</strong> 1 plátano diario es seguro</p>
+                    </div>
+                    
+                    <div class="consequence-card recommendation">
+                        <h3>📊 Guía de Seguridad por Condición</h3>
+                        <p><strong>Salud normal:</strong> 1-2 plátanos/día ✅</p>
+                        <p><strong>Pre-diabetes:</strong> 1 plátano/día con vigilancia ⚠️</p>
+                        <p><strong>Enfermedad renal:</strong> 1/2 plátano cada 2 días 🚨</p>
+                        <p><strong>Deportistas:</strong> 2-3 plátanos/día (entrenamiento) ✅</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="medical-warning">
+                <h3>🎯 Conclusiones de Expertos</h3>
+                <p>Según el <strong>Dr. Miguel Ángel Martínez-González</strong>, epidemiólogo de la Universidad de Navarra: <em>"El plátano es una fruta excelente, pero como todo en nutrición, el equilibrio es clave. No recomendamos más de 2 plátanos diarios en personas sanas, y siempre dentro de una dieta variada."</em></p>
+                <p>La <strong>Organización Mundial de la Salud</strong> recomienda: <em>"El consumo de frutas debe ser variado. Incluir plátanos 3-4 veces por semana como parte de las 5 porciones diarias de frutas y verduras."</em></p>
+            </div>
+        </section>
+        
+        <section id="recetas">
+            <h2>🍌 Recetas con Plátanos 🍌</h2>
+            <p>Los plátanos son increíblemente versátiles en la cocina. Aquí tienes una colección completa de deliciosas recetas con todos los ingredientes y cantidades detalladas:</p>
+            
+            <div class="recipes-grid">
+                <!-- Receta 1 -->
+                <div class="recipe-card">
+                    <h3>🥖 Pan de Plátano Clásico</h3>
+                    <span class="recipe-time">⏱️ 1 hora 15 min</span>
+                    <span class="recipe-difficulty">⭐ Fácil</span>
+                    <p>Un clásico dulce y húmedo perfecto para el desayuno o merienda.</p>
+                    <div class="ingredients-list">
+                        <h4>📝 Ingredientes:</h4>
+                        <ul>
+                            <li>🍌 3 plátanos maduros medianos (aprox. 350g)</li>
+                            <li>🥚 2 huevos grandes</li>
+                            <li>🫖 80ml de aceite vegetal</li>
+                            <li>🥛 100ml de leche</li>
+                            <li>🍯 150g de azúcar moreno</li>
+                            <li>🌾 250g de harina de trigo</li>
+                            <li>🧂 1 cucharadita de bicarbonato</li>
+                            <li>🥄 1/2 cucharadita de sal</li>
+                            <li>🌰 100g de nueces picadas (opcional)</li>
+                            <li>🍫 100g de chips de chocolate (opcional)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Receta 2 -->
+                <div class="recipe-card">
+                    <h3>🥤 Smoothie de Plátano Energético</h3>
+                    <span class="recipe-time">⏱️ 5 min</span>
+                    <span class="recipe-difficulty">⭐ Muy Fácil</span>
+                    <p>Bebida refrescante y nutritiva ideal para comenzar el día.</p>
+                    <div class="ingredients-list">
+                        <h4>📝 Ingredientes (2 porciones):</h4>
+                        <ul>
+                            <li>🍌 2 plátanos maduros grandes</li>
+                            <li>🥛 400ml de leche o yogur natural</li>
+                            <li>🍯 2 cucharadas de miel o sirope de arce</li>
+                            <li>🧊 1 taza de hielo</li>
+                            <li>🌰 1 cucharada de mantequilla de maní</li>
+                            <li>🌿 1 cucharadita de canela en polvo</li>
+                            <li>🍓 1/2 taza de fresas (opcional)</li>
+                            <li>🥥 1 cucharada de coco rallado (opcional)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Receta 3 -->
+                <div class="recipe-card">
+                    <h3>🍳 Plátanos Fritos Caramelizados</h3>
+                    <span class="recipe-time">⏱️ 20 min</span>
+                    <span class="recipe-difficulty">⭐ Fácil</span>
+                    <p>Un acompañamiento dulce y delicioso para carnes o como postre.</p>
+                    <div class="ingredients-list">
+                        <h4>📝 Ingredientes (4 porciones):</h4>
+                        <ul>
+                            <li>🍌 4 plátanos maduros pero firmes</li>
+                            <li>🧈 3 cucharadas de mantequilla</li>
+                            <li>🍯 4 cucharadas de azúcar moreno</li>
+                            <li>🌿 1 cucharadita de canela en polvo</li>
+                            <li>🍋 Jugo de 1/2 limón</li>
+                            <li>🥄 1 cucharada de ron (opcional)</li>
+                            <li>🍦 Helado de vainilla para servir</li>
+                            <li>🥜 Nueces picadas para decorar</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Receta 4 -->
+                <div class="recipe-card">
+                    <h3>🍦 Helado de Plátano Natural</h3>
+                    <span class="recipe-time">⏱️ 4 horas (incluye congelar)</span>
+                    <span class="recipe-difficulty">⭐ Fácil</span>
+                    <p>Postre saludable y cremoso sin necesidad de heladera.</p>
+                    <div class="ingredients-list">
+                        <h4>📝 Ingredientes (4 porciones):</h4>
+                        <ul>
+                            <li>🍌 4 plátanos muy maduros</li>
+                            <li>🥛 200ml de crema para batir</li>
+                            <li>🍯 3 cucharadas de miel o azúcar</li>
+                            <li>🌿 1 cucharadita de extracto de vainilla</li>
+                            <li>🍫 2 cucharadas de cacao en polvo (para versión chocolate)</li>
+                            <li>🥜 3 cucharadas de mantequilla de maní (opcional)</li>
+                            <li>🍓 Frutos rojos para decorar</li>
+                            <li>🥄 Una pizca de sal</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Receta 5 -->
+                <div class="recipe-card">
+                    <h3>🍞 Tostadas con Plátano y Mantequilla de Maní</h3>
+                    <span class="recipe-time">⏱️ 10 min</span>
+                    <span class="recipe-difficulty">⭐ Muy Fácil</span>
+                    <p>Desayuno rápido, nutritivo y delicioso.</p>
+                    <div class="ingredients-list">
+                        <h4>📝 Ingredientes (2 porciones):</h4>
+                        <ul>
+                            <li>🍞 4 rebanadas de pan integral</li>
+                            <li>🍌 2 plátanos maduros</li>
+                            <li>🥜 4 cucharadas de mantequilla de maní</li>
+                            <li>🍯 2 cucharadas de miel</li>
+                            <li>🌰 2 cucharadas de nueces picadas</li>
+                            <li>🌿 1 cucharadita de canela en polvo</li>
+                            <li>🍓 Frutos rojos para acompañar</li>
+                            <li>🥛 Yogur natural para servir</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Receta 6 -->
+                <div class="recipe-card">
+                    <h3>🍪 Galletas de Avena y Plátano</h3>
+                    <span class="recipe-time">⏱️ 30 min</span>
+                    <span class="recipe-difficulty">⭐ Fácil</span>
+                    <p>Galletas saludables sin azúcar añadido, perfectas para snack.</p>
+                    <div class="ingredients-list">
+                        <h4>📝 Ingredientes (12 galletas):</h4>
+                        <ul>
+                            <li>🍌 2 plátanos maduros grandes</li>
+                            <li>🌾 200g de avena tradicional</li>
+                            <li>🥜 50g de nueces picadas</li>
+                            <li>🍇 50g de pasas o arándanos secos</li>
+                            <li>🍫 50g de chips de chocolate negro</li>
+                            <li>🌿 1 cucharadita de canela</li>
+                            <li>🧂 1/4 cucharadita de sal</li>
+                            <li>🥄 1 cucharadita de esencia de vainilla</li>
+                            <li>🥚 1 huevo (opcional, para mayor esponjosidad)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Receta 7 -->
+                <div class="recipe-card">
+                    <h3>🥞 Pancakes de Plátano</h3>
+                    <span class="recipe-time">⏱️ 25 min</span>
+                    <span class="recipe-difficulty">⭐ Medio</span>
+                    <p>Pancakes esponjosos con el dulce natural del plátano.</p>
+                    <div class="ingredients-list">
+                        <h4>📝 Ingredientes (8 pancakes):</h4>
+                        <ul>
+                            <li>🍌 2 plátanos maduros</li>
+                            <li>🥚 2 huevos</li>
+                            <li>🥛 180ml de leche</li>
+                            <li>🌾 200g de harina</li>
+                            <li>🥄 2 cucharaditas de polvo de hornear</li>
+                            <li>🧂 1/2 cucharadita de sal</li>
+                            <li>🍯 2 cucharadas de azúcar</li>
+                            <li>🧈 2 cucharadas de mantequilla derretida</li>
+                            <li>🌿 1 cucharadita de esencia de vainilla</li>
+                            <li>🍓 Frutas y sirope para servir</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Receta 8 -->
+                <div class="recipe-card">
+                    <h3>🍰 Pudín de Pan con Plátano</h3>
+                    <span class="recipe-time">⏱️ 1 hora 30 min</span>
+                    <span class="recipe-difficulty">⭐ Medio</span>
+                    <p>Postre tradicional reconfortante con plátanos caramelizados.</p>
+                    <div class="ingredients-list">
+                        <h4>📝 Ingredientes (6 porciones):</h4>
+                        <ul>
+                            <li>🍞 400g de pan del día anterior</li>
+                            <li>🍌 4 plátanos maduros</li>
+                            <li>🥛 500ml de leche</li>
+                            <li>🥚 3 huevos</li>
+                            <li>🍯 150g de azúcar moreno</li>
+                            <li>🧈 50g de mantequilla</li>
+                            <li>🌿 2 cucharaditas de canela</li>
+                            <li>🥄 1 cucharadita de esencia de vainilla</li>
+                            <li>🍇 100g de pasas (opcional)</li>
+                            <li>🥜 50g de nueces picadas</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Receta 9 -->
+                <div class="recipe-card">
+                    <h3>🥧 Muffins de Plátano y Nueces</h3>
+                    <span class="recipe-time">⏱️ 40 min</span>
+                    <span class="recipe-difficulty">⭐ Fácil</span>
+                    <p>Muffins húmedos y esponjosos ideales para el desayuno.</p>
+                    <div class="ingredients-list">
+                        <h4>📝 Ingredientes (12 muffins):</h4>
+                        <ul>
+                            <li>🍌 3 plátanos maduros medianos</li>
+                            <li>🌾 280g de harina</li>
+                            <li>🍯 150g de azúcar moreno</li>
+                            <li>🥚 2 huevos</li>
+                            <li>🫖 120ml de aceite vegetal</li>
+                            <li>🥛 60ml de leche</li>
+                            <li>🥄 1 cucharadita de bicarbonato</li>
+                            <li>🧂 1/2 cucharadita de sal</li>
+                            <li>🌰 100g de nueces picadas</li>
+                            <li>🌿 1 cucharadita de canela</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Receta 10 -->
+                <div class="recipe-card">
+                    <h3>🍌 Chips de Plátano Horneados</h3>
+                    <span class="recipe-time">⏱️ 1 hora 30 min</span>
+                    <span class="recipe-difficulty">⭐ Fácil</span>
+                    <p>Snack saludable y crujiente perfecto para picar entre horas.</p>
+                    <div class="ingredients-list">
+                        <h4>📝 Ingredientes:</h4>
+                        <ul>
+                            <li>🍌 4 plátanos verdes o semi-maduros</li>
+                            <li>🫖 2 cucharadas de aceite de coco</li>
+                            <li>🧂 1/2 cucharadita de sal</li>
+                            <li>🌿 1 cucharadita de canela (opcional)</li>
+                            <li>🌶️ Pimienta de cayena (opcional, para versión picante)</li>
+                            <li>🍯 1 cucharada de miel (para versión dulce)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Receta 11 -->
+                <div class="recipe-card">
+                    <h3>🍛 Curry de Plátano Macho</h3>
+                    <span class="recipe-time">⏱️ 45 min</span>
+                    <span class="recipe-difficulty">⭐ Medio</span>
+                    <p>Plato salado tradicional con plátanos verdes.</p>
+                    <div class="ingredients-list">
+                        <h4>📝 Ingredientes (4 porciones):</h4>
+                        <ul>
+                            <li>🍌 3 plátanos macho verdes</li>
+                            <li>🍅 2 tomates medianos</li>
+                            <li>🧅 1 cebolla grande</li>
+                            <li>🧄 2 dientes de ajo</li>
+                            <li>🫑 1 pimiento rojo</li>
+                            <li>🥥 400ml de leche de coco</li>
+                            <li>🫖 2 cucharadas de aceite de oliva</li>
+                            <li>🌿 2 cucharadas de curry en polvo</li>
+                            <li>🧂 Sal y pimienta al gusto</li>
+                            <li>🌶️ 1 chile (opcional)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Receta 12 -->
+                <div class="recipe-card">
+                    <h3>🍨 Batido de Plátano Proteico</h3>
+                    <span class="recipe-time">⏱️ 5 min</span>
+                    <span class="recipe-difficulty">⭐ Muy Fácil</span>
+                    <p>Batido nutritivo ideal para después del entrenamiento.</p>
+                    <div class="ingredients-list">
+                        <h4>📝 Ingredientes (1 porción grande):</h4>
+                        <ul>
+                            <li>🍌 1 plátano grande congelado</li>
+                            <li>🥛 250ml de leche o bebida vegetal</li>
+                            <li>💪 1 scoop de proteína en polvo (30g)</li>
+                            <li>🥜 1 cucharada de mantequilla de almendras</li>
+                            <li>🍯 1 cucharadita de miel</li>
+                            <li>🧊 1/2 taza de hielo</li>
+                            <li>🌰 1 cucharada de semillas de chía</li>
+                            <li>🌿 1/2 cucharadita de canela</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Receta 13 -->
+                <div class="recipe-card">
+                    <h3>🍌 Flan de Plátano</h3>
+                    <span class="recipe-time">⏱️ 1 hora 15 min</span>
+                    <span class="recipe-difficulty">⭐ Medio</span>
+                    <p>Postre cremoso con el sabor dulce del plátano maduro.</p>
+                    <div class="ingredients-list">
+                        <h4>📝 Ingredientes (6 porciones):</h4>
+                        <ul>
+                            <li>🍌 3 plátanos maduros grandes</li>
+                            <li>🥚 4 huevos</li>
+                            <li>🥛 500ml de leche evaporada</li>
+                            <li>🍯 200g de azúcar</li>
+                            <li>🥄 1 cucharadita de esencia de vainilla</li>
+                            <li>🧈 2 cucharadas de mantequilla</li>
+                            <li>🌿 Canela en polvo para decorar</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Receta 14 -->
+                <div class="recipe-card">
+                    <h3>🍌 Arroz con Leche y Plátano</h3>
+                    <span class="recipe-time">⏱️ 1 hora</span>
+                    <span class="recipe-difficulty">⭐ Fácil</span>
+                    <p>Versión tropical del clásico postre con trozos de plátano.</p>
+                    <div class="ingredients-list">
+                        <h4>📝 Ingredientes (6 porciones):</h4>
+                        <ul>
+                            <li>🍌 3 plátanos maduros</li>
+                            <li>🌾 200g de arroz de grano corto</li>
+                            <li>🥛 1 litro de leche</li>
+                            <li>🍯 150g de azúcar</li>
+                            <li>🥄 1 rama de canela</li>
+                            <li>🍋 Piel de 1 limón</li>
+                            <li>🧈 1 cucharada de mantequilla</li>
+                            <li>🌿 Canela en polvo para decorar</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Receta 15 -->
+                <div class="recipe-card">
+                    <h3>🍌 Tacos de Plátano Macho</h3>
+                    <span class="recipe-time">⏱️ 45 min</span>
+                    <span class="recipe-difficulty">⭐ Medio</span>
+                    <p>Tacos con base de plátano macho frito, rellenos de tu elección.</p>
+                    <div class="ingredients-list">
+                        <h4>📝 Ingredientes (8 tacos):</h4>
+                        <ul>
+                            <li>🍌 4 plátanos macho verdes</li>
+                            <li>🫖 Aceite vegetal para freír</li>
+                            <li>🧂 Sal al gusto</li>
+                            <li>🥩 400g de carne molida o pollo desmenuzado</li>
+                            <li>🧅 1 cebolla picada</li>
+                            <li>🍅 2 tomates picados</li>
+                            <li>🌶️ 1 chile serrano picado</li>
+                            <li>🥑 Aguacate para servir</li>
+                            <li>🧀 Queso fresco desmenuzado</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>© 2030 Página Informativa sobre Plátanos - Todos los derechos reservados (MENTIRA E BAIT XD)</p>
+        <p>🍌 ¡Come plátanos y sé feliz! 🍌 PAGINA ECHA POR UN TAL FRANQUITO ADIOS WAAAAAAAA</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // URL de la imagen de pie
+            const footImageUrl = 'https://imgs.search.brave.com/scSZZMfSHJOeb9CGgnbfYydj_0rNmTsA1_jIHcRtPWY/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wMDgv/NTA4LzMxOC9zbWFs/bC9mb290LW9yLXBh/aXItb2YtYmFyZS1m/ZWV0LW9uLWlzb2xh/dGVkLWJhY2tncm91/bmQtcG5nLnBuZw';
+
+            // Funcionalidad de pies al hacer clic
+            document.body.addEventListener('click', function(e) {
+                // Prevenir demasiados pies en pantalla
+                if (document.querySelectorAll('.foot-image').length > 8) return;
+                
+                // Determinar tamaño aleatorio
+                const sizes = ['small', 'medium', 'large'];
+                const randomSize = sizes[Math.floor(Math.random() * sizes.length)];
+                
+                // Crear elemento de imagen
+                const footImg = document.createElement('img');
+                footImg.className = `foot-image ${randomSize}`;
+                footImg.src = footImageUrl;
+                footImg.alt = "Pie divertido";
+                
+                // Posicionar la imagen
+                const offsetX = randomSize === 'small' ? 40 : randomSize === 'medium' ? 60 : 80;
+                const offsetY = randomSize === 'small' ? 40 : randomSize === 'medium' ? 60 : 80;
+                
+                footImg.style.left = (e.pageX - offsetX) + 'px';
+                footImg.style.top = (e.pageY - offsetY) + 'px';
+                
+                document.body.appendChild(footImg);
+                
+                // Eliminar después de un tiempo
+                setTimeout(() => {
+                    footImg.style.animation = 'footDisappear 0.5s ease-in forwards';
+                    setTimeout(() => {
+                        if (footImg.parentNode) {
+                            footImg.parentNode.removeChild(footImg);
+                        }
+                    }, 500);
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
